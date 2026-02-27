@@ -1,0 +1,47 @@
+
+.planner-page-container {
+  min-height: 100vh;
+  background-color: #f1f5f9; 
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.planner-layout {
+  gap: 2rem;
+  display: grid;
+  grid-template-columns: 400px 1fr; 
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.planner-left-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.brain-dump-placeholder, .schedule-placeholder {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 2px dashed #e2e8f0;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.schedule-placeholder {
+  height: 100%;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: #3b82f6;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}

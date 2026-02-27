@@ -1,35 +1,50 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useState } from 'react';
+
+// Layouts
+import { AuthLayout } from './layouts/AuthLayout';
+import { MainLayout } from './layouts/MainLayout'; 
+
+import { DashboardPage } from './features/planner/pages/DashboardPage';
+
+// Features: Auth
+import { LoginForm } from './features/auth/components/LoginForm';
+import { RegisterForm } from './features/auth/components/RegisterForm';
+
+// Features: Planner
+import { PlannerPage } from './features/planner/pages/PlannerPage';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [isLogin, setIsLogin] = useState(true);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <BrowserRouter>
+      <Routes>
+        
+        <Route path="/auth" element={
+          <AuthLayout>
+            {isLogin ? (
+              <LoginForm onNavigateToRegister={() => setIsLogin(false)} />
+            ) : (
+              <RegisterForm onNavigateToLogin={() => setIsLogin(true)} />
+            )}
+          </AuthLayout>
+        } />
+
+        <Route path="/" element={<MainLayout />}>
+          
+          <Route index element={<Navigate to="/auth" replace />} />
+          
+          <Route path="dashboard" element={<DashboardPage />} />
+          <Route path="planner" element={<PlannerPage />} />
+
+        </Route>
+
+        <Route path="*" element={<Navigate to="/auth" replace />} />
+
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

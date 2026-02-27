@@ -1,0 +1,80 @@
+.schedule-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 4rem); 
+  overflow: hidden;
+}
+
+.schedule-header {
+  padding: 1.5rem;
+  border-bottom: 2px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.schedule-header h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.schedule-date {
+  color: #64748b;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.schedule-grid {
+  flex-grow: 1;
+  overflow-y: auto; 
+  padding: 1rem;
+}
+
+.time-row {
+  display: flex;
+  min-height: 40px; 
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.time-row:nth-child(odd) {
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.time-label {
+  width: 80px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.time-slot-content {
+  flex-grow: 1;
+  border-left: 2px solid #3b82f6; 
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.2s ease;
+}
+
+.time-slot-content:hover {
+  background-color: #f8fafc;
+  cursor: pointer;
+}
+
+.slot-placeholder {
+  flex-grow: 1;
+  width: 100%;
+}
